@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Consultório</title>
+</head>
+<body>
+  <!-- Página provisória: só testa a ligação com o servidor -->
+  <h1>Consultório</h1>
+  <p id="status">Verificando conexão...</p>
+
+  <script>
+    // Chama a API do servidor e mostra o resultado na tela
+    fetch("/api/status")
+      .then(r => r.json())
+      .then(d => document.getElementById("status").textContent =
+        "Servidor: " + d.servidor + " | Banco: " + d.banco);
+  </script>
+</body>
+</html>
