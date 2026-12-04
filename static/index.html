@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda / Reserva Salas</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,900&family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="header container">
+      <a href="./index.html"><img src="" alt="Reserva de Sala"></a>
+      <nav aria-label="primaria">
+        <ul class="header-menu">
+          <li><a href="./index.html">Agenda</a></li>
+          <li><a href="./nova_reserva.html">Nova reserva</a></li>
+          <li><a href="./minhas_reservas.html">Minhas reservas</a></li>
+          <li><a href="./ocupacao.html">Ocupacao</a></li>
+        </ul>
+      </nav>  
+    </div>
+  </header>
+  <main class="main-bg">
+    <div class="main container">
+      <h1>Agenda da sala</h1>
+      <p>Veja as reservas de uma sala ou laboratorio.</p>
+      
+      <form action="form-agenda" id="form-agenda">
+        <div class="form-consulta">
+          <label for="form-salas">Sala</label>
+          <select name="form-salas" id="form-salas" required></select>
+          
+          <label for="form-data">Data</label>
+          <input type="date" name="form-data" id="form-data" required>
+        </div>
+        <button type="submit">Consultar</button>
+      </form>
+      
+      <section>
+        <h2 id="agenda-titulo"></h2>
+        <p id="agenda-resumo"></p>
+        <div id="alerta" role="alert" hidden></div>
+        <table style="width:100%">
+          <thead>
+            <tr>
+              <th scope="col">Inicio</th>
+              <th scope="col">Fim</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="agenda-corpo"></tbody>
+        </table>
+      </section>     
+    </div>
+  </main>
+  <script type="module" src="js/agenda.js"></script>
+</body>
+</html>
