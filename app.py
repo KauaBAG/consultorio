@@ -6,7 +6,7 @@ import db
 from config import APP_PORT
 
 # static_folder é onde ficam o HTML, CSS e JS
-app = Flask(__name__, static_folder="static", static_url_path="/static")
+app = Flask(__name__, static_folder="static", static_url_path="")
 
 
 # ---------- Página ----------
