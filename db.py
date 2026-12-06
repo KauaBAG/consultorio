@@ -11,20 +11,29 @@ def get_connection():
     return psycopg2.connect(**DB_CONFIG)
 
 
-def consultar(sql, params=None):
+def consultar(sql, params=None, salvar=False):
     """
     Roda um SELECT e devolve uma lista de dicionários.
     Exemplo de retorno: [{"id": 1, "nome": "Maria"}, {"id": 2, "nome": "João"}]
 
     Use %s no SQL para passar valores (em vez de colar texto na mão):
         consultar("SELECT * FROM pacientes WHERE id = %s", (5,))
+
+    salvar=True serve para quando o SELECT chama uma function que grava dados
+    (ex.: SELECT criar_reserva(...)). Aí a alteração é confirmada (commit) no fim.
     """
     conn = get_connection()
     try:
         # RealDictCursor faz cada linha vir como dicionário (fica fácil de virar JSON)
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute(sql, params)
-            return cur.fetchall()
+            linhas = cur.fetchall()
+        if salvar:
+            conn.commit()  # confirma o que a function gravou
+        return linhas
+    except Exception:
+        conn.rollback()  # deu erro? desfaz tudo
+        raise
     finally:
         # Sempre fecha a conexão, mesmo se der erro
         conn.close()
