@@ -1,3 +1,5 @@
+import {formatarHora, hoje} from "./format.js"
+
 const agendaTitulo = document.querySelector("#agenda-titulo");
 
 const form = document.querySelector("#form-agenda");
@@ -41,12 +43,6 @@ function criarLinha({inicio, fim, usuario, status}) {
 
 const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const formatadorHora = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
-
-function formatarHora(iso) {
-  const data = new Date(iso);
-  return formatadorHora.format(data);
-}
 
 async function listarSalas() {
   await esperar(500);
@@ -96,7 +92,7 @@ form.addEventListener("submit", async (evento) => {
 async function iniciar() {
   const salas = await listarSalas();
   preencherSalas(salas);
-  formData.value = new Date().toLocaleDateString("sv-SE");
+  hoje();
 }
 
 iniciar();
