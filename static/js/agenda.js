@@ -1,4 +1,5 @@
-import {formatarHora, hoje} from "./format.js"
+import { formatarHora, hoje } from "./format.js";
+import { listarSalas, listarAgenda } from "./api.js";
 
 const agendaTitulo = document.querySelector("#agenda-titulo");
 
@@ -14,15 +15,6 @@ const agendaResumo = document.querySelector("#agenda-resumo");
 
 const alerta = document.querySelector("#alerta");
 
-
-const salasFalsas = [{ id: 1, nome: 101 }, 
-  { id: 2, nome: 102 }, 
-  { id: 3, nome: 103 }];
-  const reservasFalsas = [/* TODO: 3 objetos { inicio, fim, usuario, status } */
-    {inicio: "2026-12-04T08:00:00-03:00", fim: "2026-12-04T10:00:00-03:00", usuario: "Ana", status: "ATIVA"},
-    {inicio: "2026-12-04T10:00:00-03:00", fim: "2026-12-04T12:00:00-03:00", usuario: "Carlos", status: "ATIVA"},
-    {inicio: "2026-12-04T15:30:00-03:00", fim: "2026-12-04T17:00:00-03:00", usuario: "Jose", status: "CANCELADA"},
-  ];
 
 function criarCelula(texto) {
   const td = document.createElement("td");
@@ -41,24 +33,6 @@ function criarLinha({inicio, fim, usuario, status}) {
   return tr;
 }
 
-const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-
-async function listarSalas() {
-  await esperar(500);
-  return salasFalsas;
-}
-
-async function listarAgenda(salaId, data) {
-  await esperar(500);
-  if (salaId === "3") {
-    throw new Error("Sala indisponível neste dia");
-  }
-  if (salaId === "2") {
-    return [];
-  }
-  return reservasFalsas;
-}
 
 function renderizarAgenda(lista) {
   agendaCorpo.replaceChildren(...lista.map(criarLinha));
@@ -90,9 +64,14 @@ form.addEventListener("submit", async (evento) => {
 });
 
 async function iniciar() {
-  const salas = await listarSalas();
-  preencherSalas(salas);
-  hoje();
+  formData.value = hoje();
+  try {
+    const salas = await listarSalas();
+    preencherSalas(salas);
+  } catch (erro) {
+    // se não carregar as salas, avisa na tela em vez de ficar o select vazio sem explicação
+    mostrarErro(erro.message);
+  }
 }
 
 iniciar();
