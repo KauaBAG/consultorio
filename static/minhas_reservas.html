@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas reservas / Reserva Salas</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,900&family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="header container">
+      <a href="./index.html"><img src="img/logo-ufpb.svg" alt="UFPB - Reserva de Sala"></a>
+      <nav aria-label="primaria">
+        <ul class="header-menu">
+          <li><a href="./index.html">Agenda</a></li>
+          <li><a href="./nova_reserva.html">Nova reserva</a></li>
+          <li><a href="./minhas_reservas.html" aria-current="page">Minhas reservas</a></li>
+          <li><a href="./ocupacao.html">Ocupacao</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="main-bg">
+    <div class="main container">
+      <h1>Minhas reservas</h1>
+      <p>Escolha o usuário para ver e cancelar as reservas dele.</p>
+
+      <form id="form-usuarios">
+        <div class="form-consulta">
+          <div class="campo">
+            <label for="form-usuario">Usuário</label>
+            <select name="form-usuario" id="form-usuario" required></select>
+          </div>
+        </div>
+        <button type="submit">Consultar</button>
+      </form>
+
+      <section>
+        <h2 id="reservas-titulo"></h2>
+        <p id="reservas-resumo"></p>
+        <div id="alerta" role="alert" hidden></div>
+        <div id="sucesso" role="status" hidden></div>
+        <table style="width:100%">
+          <thead>
+            <tr>
+              <th scope="col">Sala</th>
+              <th scope="col">Data</th>
+              <th scope="col">Início</th>
+              <th scope="col">Fim</th>
+              <th scope="col">Finalidade</th>
+              <th scope="col">Status</th>
+              <th scope="col">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="reservas-corpo"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/minhas_reservas.js"></script>
+</body>
+</html>

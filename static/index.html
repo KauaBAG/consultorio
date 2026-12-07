@@ -14,7 +14,7 @@
 <body>
   <header>
     <div class="header container">
-      <a href="./index.html"><img src="" alt="Reserva de Sala"></a>
+      <a href="./index.html"><img src="img/logo-ufpb.svg" alt="UFPB - Reserva de Sala"></a>
       <nav aria-label="primaria">
         <ul class="header-menu">
           <li><a href="./index.html">Agenda</a></li>
@@ -32,11 +32,15 @@
       
       <form action="form-agenda" id="form-agenda">
         <div class="form-consulta">
-          <label for="form-salas">Sala</label>
-          <select name="form-salas" id="form-salas" required></select>
-          
-          <label for="form-data">Data</label>
-          <input type="date" name="form-data" id="form-data" required>
+          <div class="campo">
+            <label for="form-salas">Sala</label>
+            <select name="form-salas" id="form-salas" required></select>
+          </div>
+
+          <div class="campo">
+            <label for="form-data">Data</label>
+            <input type="date" name="form-data" id="form-data" required>
+          </div>
         </div>
         <button type="submit">Consultar</button>
       </form>

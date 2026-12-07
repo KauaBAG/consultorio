@@ -19,7 +19,9 @@ def listar_salas():
     Lista as salas para o <select> da página.
     Devolve: [{"id": 1, "nome": "101", "capacidade": 30}, ...]
     """
-    raise NotImplementedError("Falta escrever o SQL de listar_salas")
+    return db.consultar(
+        "SELECT id, nome, capacidade FROM v_salas ORDER BY id"
+    )
 
 
 def listar_usuarios():
@@ -27,7 +29,9 @@ def listar_usuarios():
     Lista os usuários para escolher quem está reservando.
     Devolve: [{"id": 1, "nome": "Ana"}, ...]
     """
-    raise NotImplementedError("Falta escrever o SQL de listar_usuarios")
+    return db.consultar(
+        "SELECT id, nome FROM v_usuarios ORDER BY nome"
+    )
 
 
 def agenda_dia(sala_id, dia):
@@ -37,7 +41,17 @@ def agenda_dia(sala_id, dia):
     Devolve, ordenado por horário:
         [{"inicio": datetime, "fim": datetime, "usuario": "Ana", "status": "ATIVA"}, ...]
     """
-    raise NotImplementedError("Falta escrever o SQL de agenda_dia")
+    return db.consultar(
+        """
+        SELECT inicio, fim, usuario, status
+          FROM v_agenda_dia
+         WHERE sala_id = %s
+           AND inicio >= %s::date
+           AND inicio <  %s::date + 1
+         ORDER BY inicio
+        """,
+        (sala_id, dia, dia),
+    )
 
 
 def criar_reserva(usuario_id, sala_id, inicio, fim, num_participantes, finalidade):
@@ -49,7 +63,12 @@ def criar_reserva(usuario_id, sala_id, inicio, fim, num_participantes, finalidad
     Se o banco recusar (conflito, capacidade, limite...), ele mesmo levanta o
     erro com RAISE EXCEPTION e o app.py repassa a mensagem para a página.
     """
-    raise NotImplementedError("Falta escrever o SQL de criar_reserva")
+    linhas = db.consultar(
+        "SELECT criar_reserva(%s, %s, %s, %s, %s, %s) AS id",
+        (usuario_id, sala_id, inicio, fim, num_participantes, finalidade),
+        salvar=True,
+    )
+    return linhas[0]["id"]
 
 
 def cancelar_reserva(reserva_id, usuario_id):
@@ -58,7 +77,11 @@ def cancelar_reserva(reserva_id, usuario_id):
     Recebe: reserva_id (int) e usuario_id (int, quem está cancelando).
     Não devolve nada; se o banco recusar, ele levanta o erro.
     """
-    raise NotImplementedError("Falta escrever o SQL de cancelar_reserva")
+    db.consultar(
+        "SELECT cancelar_reserva(%s, %s)",
+        (reserva_id, usuario_id),
+        salvar=True,
+    )
 
 
 def reservas_do_usuario(usuario_id):
@@ -69,7 +92,15 @@ def reservas_do_usuario(usuario_id):
         [{"id": 7, "sala": "101", "inicio": datetime, "fim": datetime,
           "status": "ATIVA", "finalidade": "Estudo em grupo"}, ...]
     """
-    raise NotImplementedError("Falta escrever o SQL de reservas_do_usuario")
+    return db.consultar(
+        """
+        SELECT reserva_id AS id, sala, inicio, fim, status, finalidade
+          FROM v_reservas_usuario
+         WHERE usuario_id = %s
+         ORDER BY inicio DESC
+        """,
+        (usuario_id,),
+    )
 
 
 def ocupacao_mensal(mes):
@@ -81,4 +112,13 @@ def ocupacao_mensal(mes):
                "horas_reservadas": 96.5, "taxa_ocupacao": 38.2}, ...]
     taxa_ocupacao em porcentagem (0 a 100).
     """
-    raise NotImplementedError("Falta escrever o SQL de ocupacao_mensal")
+    db.consultar("SELECT atualizar_ocupacao()", salvar=True)
+    return db.consultar(
+        """
+        SELECT sala, total_reservas, horas_reservadas, taxa_ocupacao
+          FROM mv_ocupacao_mensal
+         WHERE mes = %s
+         ORDER BY taxa_ocupacao DESC, sala
+        """,
+        (mes,),
+    )

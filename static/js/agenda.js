@@ -1,5 +1,6 @@
 import { formatarHora, hoje } from "./format.js";
-import { listarSalas, listarAgenda } from "./api.js";
+import { listarSalas, listarAgenda } from "./servico.js";
+import { criarCelula, criarCelulaStatus, preencherSelect, mostrarAlerta, limparAlerta } from "./ui.js";
 
 const agendaTitulo = document.querySelector("#agenda-titulo");
 
@@ -16,11 +17,6 @@ const agendaResumo = document.querySelector("#agenda-resumo");
 const alerta = document.querySelector("#alerta");
 
 
-function criarCelula(texto) {
-  const td = document.createElement("td");
-  td.textContent = texto;
-  return td;
-}
 
 function criarLinha({inicio, fim, usuario, status}) {
   const tr = document.createElement("tr");
@@ -28,37 +24,30 @@ function criarLinha({inicio, fim, usuario, status}) {
     criarCelula(formatarHora(inicio)),
     criarCelula(formatarHora(fim)),
     criarCelula(usuario),
-    criarCelula(status),
+    criarCelulaStatus(status),
   );
   return tr;
 }
 
-
 function renderizarAgenda(lista) {
   agendaCorpo.replaceChildren(...lista.map(criarLinha));
   if(lista.length === 0) {
-    agendaResumo.textContent = "Nenhuma reserva nesse dia"
+    agendaResumo.textContent = "Nenhuma reserva nesse dia";
   } else {
-    agendaResumo.textContent = `Quantidade de reservas eh ${lista.length}`
+    agendaResumo.textContent = `Quantidade de reservas: ${lista.length}`
   }
-}
-
-function preencherSalas(lista) {
-  formSelect.replaceChildren(
-    ...lista.map((sala) => new Option(sala.nome, sala.id))
-  );
 }
 
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
-  limparErro();
+  limparAlerta(alerta);
   try {
     agendaTitulo.textContent = "Sala " + formSelect.selectedOptions[0].text;
     const reservas = await listarAgenda(formSelect.value, formData.value);
     renderizarAgenda(reservas);
   } catch (erro){
     agendaCorpo.replaceChildren();
-    mostrarErro(erro.message);
+    mostrarAlerta(alerta, erro.message);
     agendaResumo.textContent = "";
   }
 });
@@ -67,25 +56,13 @@ async function iniciar() {
   formData.value = hoje();
   try {
     const salas = await listarSalas();
-    preencherSalas(salas);
+    preencherSelect(formSelect, salas);
   } catch (erro) {
     // se não carregar as salas, avisa na tela em vez de ficar o select vazio sem explicação
-    mostrarErro(erro.message);
+    mostrarAlerta(alerta, erro.message);
   }
 }
 
 iniciar();
-
-
-
-function mostrarErro(mensagem) {
-  alerta.textContent = mensagem;
-  alerta.hidden = false;
-}
-
-function limparErro() {
-  alerta.textContent = "";
-  alerta.hidden = true;
-}
 
 

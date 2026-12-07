@@ -75,8 +75,8 @@ def ler_mes(valor, nome):
 def ler_data_hora(valor, nome):
     """Aceita data e hora no formato ISO, ex.: 2026-12-04T08:00 ou 2026-12-04T08:00:00-03:00."""
     try:
-        return datetime.fromisoformat(valor)
-    except (TypeError, ValueError):
+        return datetime.fromisoformat(valor.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
         raise PedidoInvalido(f"O campo '{nome}' precisa ser uma data e hora válida.")
 
 

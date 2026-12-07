@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova reserva / Reserva Salas</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,900&family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="header container">
+      <a href="./index.html"><img src="img/logo-ufpb.svg" alt="UFPB - Reserva de Sala"></a>
+      <nav aria-label="primaria">
+        <ul class="header-menu">
+          <li><a href="./index.html">Agenda</a></li>
+          <li><a href="./nova_reserva.html" aria-current="page">Nova reserva</a></li>
+          <li><a href="./minhas_reservas.html">Minhas reservas</a></li>
+          <li><a href="./ocupacao.html">Ocupacao</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="main-bg">
+    <div class="main container">
+      <h1>Nova reserva</h1>
+      <p>Escolha a sala e o horário. O banco de dados valida a reserva.</p>
+
+      <form id="form-reserva">
+        <div id="alerta" role="alert" hidden></div>
+        <div id="sucesso" role="status" hidden></div>
+
+        <div class="form-campos">
+          <label for="form-usuario">Usuário</label>
+          <select name="form-usuario" id="form-usuario" required></select>
+
+          <label for="form-sala">Sala</label>
+          <select name="form-sala" id="form-sala" required></select>
+
+          <label for="form-data">Data</label>
+          <input type="date" name="form-data" id="form-data" required>
+
+          <label for="form-inicio">Início</label>
+          <input type="time" name="form-inicio" id="form-inicio" required>
+
+          <label for="form-fim">Fim</label>
+          <input type="time" name="form-fim" id="form-fim" required>
+
+          <label for="form-participantes">Participantes</label>
+          <input type="number" name="form-participantes" id="form-participantes" min="1" required>
+
+          <label for="form-finalidade">Finalidade</label>
+          <input type="text" name="form-finalidade" id="form-finalidade">
+        </div>
+        <button type="submit" id="botao-reservar">Reservar</button>
+        <button type="reset">Limpar</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="js/nova_reserva.js"></script>
+</body>
+</html>
